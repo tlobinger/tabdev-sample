@@ -1,0 +1,16 @@
+# The checks a pull request must pass before it lands (bx; see bx's README, "A project's parts"): the same
+# `npm ci` and `npm test` anyone runs after cloning, plus the typecheck and the production build.
+
+ignore = ["*.md", "LICENSE"]
+all = ["bx.toml", "package.json", "package-lock.json", "tsconfig.json", ".npmrc"]
+
+[part.unit]
+paths = ["src/**", "index.html"]
+run   = """
+export PATH="$HOME/.local/bin:$PATH"
+npm ci --ignore-scripts
+npm run typecheck
+npm test
+npm run build
+"""
+needs = { memory_gb = 1 }

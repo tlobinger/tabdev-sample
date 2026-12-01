@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todos</title>
+  </head>
+  <body>
+    <main>
+      <h1>Todos</h1>
+      <form id="new-todo">
+        <input id="new-title" type="text" placeholder="What needs doing?" aria-label="New todo" autocomplete="off" />
+        <button type="submit">Add</button>
+      </form>
+      <ul id="list"></ul>
+      <footer>
+        <span id="left"></span>
+        <button type="button" data-filter="all">All</button>
+        <button type="button" data-filter="active">Active</button>
+        <button type="button" data-filter="done">Done</button>
+        <button type="button" id="clear-done">Clear done</button>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
