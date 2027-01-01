@@ -14,3 +14,14 @@ npm test
 npm run build
 """
 needs = { memory_gb = 1 }
+
+# bx2's checks, run by `bx2 test` and `bx2 land`. The [part] tables above stay for bx, the fallback landing, and
+# for the `bx on Box 2` CI job; keep each pair equal while bx exists.
+[check.unit]
+run = '''
+export PATH="$HOME/.local/bin:$PATH"
+npm ci --ignore-scripts
+npm run typecheck
+npm test
+npm run build
+'''

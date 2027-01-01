@@ -29,6 +29,14 @@ The only dependencies are TypeScript, Vite and Vitest, each pinned to an exact v
 `main` only changes through pull requests. Things worth trying: a due date per todo, editing a title in place
 instead of the prompt, or a "mark all done" button, each with a test in `src/todos.test.ts`.
 
+## Checks and landing
+
+Checks run on Box 2 with bx2: `bx2 test` from a worktree that `bx2 new NAME` made runs every check of `bx.toml`'s
+`[check]` tables, uncommitted edits included, and `bx2 land --wait` from it lands the branch once they pass: it
+pushes to `main`, closes the pull request and removes the worktree. Check that the commit it prints is on
+`origin/main`. Never `gh pr merge` or GitHub's page. Fallback: while bx2's landing has stopped for 30 minutes, `bx
+land` still works, since `bx.toml` keeps bx's `[part]` tables (keep each pair equal) and CI still runs `bx ci`.
+
 ## License
 
 [MIT](LICENSE)
