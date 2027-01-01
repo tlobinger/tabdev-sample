@@ -15,8 +15,8 @@ npm run build
 """
 needs = { memory_gb = 1 }
 
-# bx2's checks, run by `bx2 test` and `bx2 land`. The [part] tables above stay for bx, the fallback landing, and
-# for the `bx on Box 2` CI job; keep each pair equal while bx exists.
+# The maintainers' check, as bx2 runs it with `bx2 test` and `bx2 land`; the [part] table above is the same check
+# for bx. Keep the two equal while bx exists.
 [check.unit]
 run = '''
 export PATH="$HOME/.local/bin:$PATH"
