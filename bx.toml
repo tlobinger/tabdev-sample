@@ -14,3 +14,14 @@ npm test
 npm run build
 """
 needs = { memory_gb = 1 }
+
+# The maintainers' check, as bx2 runs it with `bx2 test` and `bx2 land`; the [part] table above is the same check
+# for bx. Keep the two equal while bx exists.
+[check.unit]
+run = '''
+export PATH="$HOME/.local/bin:$PATH"
+npm ci --ignore-scripts
+npm run typecheck
+npm test
+npm run build
+'''
